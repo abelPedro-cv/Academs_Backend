@@ -3,10 +3,11 @@ package models
 import "time"
 
 type Pessoa struct{
-	ID uint64 `gorm:"primarykey"`
+	
 	PrimeiroNome string
 	UltimoNome string
 	DataNascimento time.Time
+	Email string
 	Sexo string
 	Nacionalidade string
 	Provincia string
@@ -14,8 +15,5 @@ type Pessoa struct{
 	Quarteirao string
 	Numero_de_casa string
 	Telefone string
-}
-
-func (Pessoa) TableName() string{
-	return "pessoa"
+	
 }

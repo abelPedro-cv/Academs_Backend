@@ -1,20 +1,19 @@
 package models
 
-type Professor struct{
-	ID uint64 `gorm:"primarykey"`
+import "time"
 
-	Pessoa `gorm:"embedded"`
-
-	ContaID *uint64
-	TipoProfessorID *uint64
-	CodigoProfessor string `gorm:"unique;not null"`
-	Especialidade string
-
-	//Conta *ContaUtlizador
-	//TipoProfessor *TipoProffsor
-
+type Professor struct {
+	Pessoa
+	ID              string
+	codigoProfessor string
+	Especialidade   string
+	Qualificacao    string
+	DataAdmissao    time.Time
+	TipoProfessorID uint
+	ContaID uint
+	Estado bool
 }
 
-func (Professor) TableName() string{
+func (Professor) TableName() string {
 	return "professor"
 }
